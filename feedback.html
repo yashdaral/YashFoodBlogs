@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback - Yash Food Blogs</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Navigation Styles */
+        .navbar {
+            background-color: #121313;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav_container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .nav_logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .nav_logo span {
+            color: #ff6b6b;
+        }
+
+        .nav_menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav_link {
+            color: #ecf0f1;
+            font-size: 1rem;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .nav_link:hover {
+            background-color: #34495e;
+            color: #ff6b6b;
+        }
+
+        .nav_link.active {
+            background-color: #ff6b6b;
+            color: #fff;
+        }
+
+        /* Mobile Menu Toggle */
+        .menu_toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .menu_toggle span {
+            width: 25px;
+            height: 3px;
+            background-color: #fff;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        /* Main Content Area */
+        .main-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+        
+        .feedback-container {
+            max-width: 600px;
+            width: 100%;
+            background: white;
+            padding: 50px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            border-top: 4px solid #ff6b6b;
+        }
+        
+        .feedback-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .feedback-header h2 {
+            font-size: 2.2rem;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .feedback-header p {
+            color: #6c757d;
+            font-size: 1.1rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .feedback-form {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            padding: 14px 16px;
+            border: 1px solid #e9ecef;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background-color: #f8f9fa;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #ff6b6b;
+            background-color: white;
+            box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+        }
+        
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #adb5bd;
+        }
+        
+        .submit-btn {
+            background-color: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 16px 24px;
+            border-radius: 6px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+        
+        .submit-btn:hover {
+            background-color: #ff5252;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+        
+        /* Footer Styles */
+        .footer {
+            background-color: #050505;
+            color: #ecf0f1;
+            text-align: center;
+            padding: 20px;
+            margin-top: auto;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            font-size: 0.9rem;
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav_container {
+                max-width: 100%;
+            }
+
+            .menu_toggle {
+                display: flex;
+            }
+
+            .nav_menu {
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background-color: #2c3e50;
+                flex-direction: column;
+                gap: 0;
+                padding: 1rem 0;
+                transform: translateY(-150%);
+                opacity: 0;
+                transition: all 0.3s ease;
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            }
+
+            .nav_menu.active {
+                transform: translateY(0);
+                opacity: 1;
+            }
+
+            .nav_link {
+                width: 100%;
+                padding: 1rem 2rem;
+                border-radius: 0;
+            }
+
+            .menu_toggle.active span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+
+            .menu_toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .menu_toggle.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(7px, -6px);
+            }
+            
+            .main-content {
+                padding: 20px 15px;
+            }
+            
+            .feedback-container {
+                padding: 30px 20px;
+            }
+            
+            .feedback-header h2 {
+                font-size: 1.8rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .feedback-container {
+                padding: 25px 15px;
+            }
+            
+            .feedback-header h2 {
+                font-size: 1.6rem;
+            }
+            
+            .feedback-header p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav_container">
+            <a href="#" class="nav_logo">
+                <span>🍴</span> YFB
+            </a>
+            <div class="menu_toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav_menu" id="navMenu">
+                <li><a href="index.html" class="nav_link">Home</a></li>
+                <li><a href="https://www.amazon.in/India-Cookbook-Pushpesh-Pant/dp/0714859028/ref=sr_1_8?dib=eyJ2IjoiMSJ9._IjEc-P5Of-xoS4tjx3KjJET2QcNngmveyJiRXXSb2j8wFNS2CVr_qO70uIeiew-5seZCwWMTAfCIAEqsygYpZoyYphZAEnp0eeVQohbWYScY1iE86xOk2bEGqpSmJuF4q0Nj8GnXYAlSWg2BIJyZo3PC4Fn742jHAgUsISJWd1KNvWY4Ctairny7v19vgjj-8dkn--SC2k3Kcbvooi4G-5vw2FOoL-VBYpbgM9sdCs.6Qf16-FwiqU5RjdKntazgser-sAKKACkNWb2rCcAmpA&dib_tag=se&keywords=cookbook&qid=1759654720&sr=8-8" class="nav_link">Cookbook</a></li>
+                <li><a href="nutritiontable.html" class="nav_link">Nutrition Table</a></li>
+                <li><a href="aboutus.html" class="nav_link">About</a></li>
+                <li><a href="contactpage.html" class="nav_link">Contact</a></li>
+                <li><a href="feedback.html" class="nav_link active">Feedback</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <div class="main-content">
+        <div class="feedback-container">
+            <div class="feedback-header">
+                <h2>Feedback Form</h2>
+                <p>We value your opinion! Share your thoughts and suggestions with us.</p>
+            </div>
+            
+            <form class="feedback-form">
+                <div class="form-group">
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Your Feedback:</label>
+                    <textarea id="message" name="message" rows="5" placeholder="Write your thoughts..." required></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn">Submit Feedback</button>
+            </form>
+        </div>
+    </div>
+    
+    <footer class="footer">
+        <div class="footer-content">
+            <p>© 2025 Yash Food Blogs | Home | Cookbook | Nutrition Table | About | Contact | Feedback</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle functionality
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+        
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+        
+        // Close menu when clicking on a link
+        const navLinks = document.querySelectorAll('.nav_link');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menuToggle.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+        
+        // Form submission handling
+        const feedbackForm = document.querySelector('.feedback-form');
+        feedbackForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            
+            // In a real application, you would send this data to a server
+            // For now, we'll just show an alert
+            alert(`Thank you for your feedback, ${name}! We appreciate you taking the time to share your thoughts with us.`);
+            
+            // Reset the form
+            feedbackForm.reset();
+        });
+    </script>
+</body>
+</html>
